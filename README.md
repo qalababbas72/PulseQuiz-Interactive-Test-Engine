@@ -219,18 +219,6 @@ These are potential extensions and are not part of the current implementation.
 
 ---
 
-## 👨‍💻 Developer
-
-**Project:** PulseQuiz – Interactive Test Engine
-
-**Developer:** [Your Name]
-
-**Organization:** Zynvex Solutions
-
-**Program:** Frontend Development Internship
-
----
-
 ## 📄 License
 
 This project is currently developed for educational and internship purposes.
