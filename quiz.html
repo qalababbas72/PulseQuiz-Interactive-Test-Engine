@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take a Quiz | PulseQuiz</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body class="quiz-page">
+
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">P</span>
+                <span>Pulse<span class="brand-accent">Quiz</span></span>
+            </a>
+
+            <a href="index.html" class="back-link">
+                ← Back to Home
+            </a>
+
+        </div>
+    </header>
+
+    <main class="quiz-main container">
+
+        <div class="quiz-heading">
+            <span class="eyebrow">QUIZ EXPERIENCE PREVIEW</span>
+
+            <h1>Ready to Test Your Knowledge?</h1>
+
+            <p>
+                Select an answer and challenge your knowledge.
+            </p>
+        </div>
+
+        <section class="quiz-shell">
+
+            <div class="quiz-topline">
+                <span class="topic-pill">⌘ WEB DEVELOPMENT</span>
+                <span class="preview-label">UI PREVIEW</span>
+            </div>
+
+            <div class="quiz-progress-row">
+                <span>Question <strong>01</strong> of 10</span>
+                <span>10% Completed</span>
+            </div>
+
+            <div class="progress-track">
+                <span></span>
+            </div>
+
+            <div class="question-area">
+
+                <span class="question-label">QUESTION 01</span>
+
+                <h2>What does HTML stand for?</h2>
+
+                <p class="question-hint">
+                    Choose the correct option below.
+                </p>
+
+                <div class="answer-list">
+
+                    <button class="answer-option" type="button">
+                        <span class="option-letter">A</span>
+                        <span>Hyper Text Markup Language</span>
+                        <span class="option-radio"></span>
+                    </button>
+
+                    <button class="answer-option" type="button">
+                        <span class="option-letter">B</span>
+                        <span>High Transfer Machine Language</span>
+                        <span class="option-radio"></span>
+                    </button>
+
+                    <button class="answer-option" type="button">
+                        <span class="option-letter">C</span>
+                        <span>Home Tool Markup Language</span>
+                        <span class="option-radio"></span>
+                    </button>
+
+                    <button class="answer-option" type="button">
+                        <span class="option-letter">D</span>
+                        <span>Hyperlink Text Management Language</span>
+                        <span class="option-radio"></span>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="quiz-controls">
+
+                <button class="button button-quiet" disabled>
+                    ← Previous
+                </button>
+
+                <span>Preview Only</span>
+
+                <button class="button button-primary" disabled>
+                    Next Question →
+                </button>
+
+            </div>
+
+        </section>
+
+        <p class="preview-note">
+            The visual layout is ready. Interactive functionality
+            will be implemented in Module 2.
+        </p>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand footer-brand" href="index.html">
+                <span class="brand-mark">P</span>
+                <span>Pulse<span class="brand-accent">Quiz</span></span>
+            </a>
+
+            <span>© <span id="year"></span> PulseQuiz</span>
+        </div>
+    </footer>
+
+</body>
+</html>
