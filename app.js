@@ -1,626 +1,852 @@
 
-// =====================================
-// PULSEQUIZ - MODULE 2
-// CORE LOGIC AND DATA
-// =====================================
+/* =========================================
+   1. HOMEPAGE FUNCTIONALITY
+========================================= */
 
-
-// 1. MOBILE NAVIGATION
-
-const menuToggle = document.querySelector(".menu-toggle");
-const primaryNav = document.querySelector(".primary-nav");
-
-if (menuToggle && primaryNav) {
-
-    menuToggle.addEventListener("click", function () {
-
-        const isOpen = primaryNav.classList.toggle("open");
-
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-    });
-
-    primaryNav.querySelectorAll("a").forEach(function (link) {
-
-        link.addEventListener("click", function () {
-            primaryNav.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
-
-    });
-
-}
-
-
-// 2. COPYRIGHT YEAR
-
-const yearElement = document.querySelector("#year");
+// Update footer year
+const yearElement = document.getElementById("year");
 
 if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
 
 
-// =====================================
-// 3. QUESTION BANK
-// =====================================
+// Mobile navigation
+const menuToggle = document.querySelector(".menu-toggle");
+const primaryNav = document.querySelector(".primary-nav");
 
-const questions = [
+if (menuToggle && primaryNav) {
+
+    menuToggle.addEventListener("click", () => {
+        primaryNav.classList.toggle("open");
+    });
+
+}
+
+
+/* =========================================
+   2. QUESTION BANK
+========================================= */
+
+const questionBank = [
+
+    // HTML - EASY
 
     {
+        category: "HTML",
+        difficulty: "Easy",
         question: "What does HTML stand for?",
         options: [
             "Hyper Text Markup Language",
-            "High Transfer Machine Language",
-            "Home Tool Markup Language",
-            "Hyperlink Text Management Language"
+            "High Text Machine Language",
+            "Hyperlinks and Text Markup Language",
+            "Home Tool Markup Language"
         ],
-        answer: 0
+        answer: 0,
+        explanation: "HTML stands for Hyper Text Markup Language."
     },
 
     {
-        question: "Which HTML tag creates a hyperlink?",
+        category: "HTML",
+        difficulty: "Easy",
+        question: "Which tag is used to create a paragraph?",
         options: [
-            "<link>",
-            "<a>",
-            "<href>",
-            "<url>"
+            "<h1>",
+            "<p>",
+            "<div>",
+            "<br>"
         ],
-        answer: 1
+        answer: 1,
+        explanation: "The <p> tag is used to create a paragraph."
     },
 
     {
-        question: "Which CSS property changes text color?",
+        category: "HTML",
+        difficulty: "Easy",
+        question: "Which attribute specifies an image location?",
         options: [
-            "font-style",
+            "href",
+            "src",
+            "alt",
+            "link"
+        ],
+        answer: 1,
+        explanation: "The src attribute specifies the image source."
+    },
+
+
+    // HTML - MEDIUM
+
+    {
+        category: "HTML",
+        difficulty: "Medium",
+        question: "Which HTML element is used to create a dropdown list?",
+        options: [
+            "<input>",
+            "<option>",
+            "<select>",
+            "<textarea>"
+        ],
+        answer: 2,
+        explanation: "The select element creates a dropdown list."
+    },
+
+    {
+        category: "HTML",
+        difficulty: "Medium",
+        question: "Which attribute connects a label to an input?",
+        options: [
+            "name",
+            "value",
+            "for",
+            "class"
+        ],
+        answer: 2,
+        explanation: "The for attribute matches the input element's id."
+    },
+
+
+    // HTML - HARD
+
+    {
+        category: "HTML",
+        difficulty: "Hard",
+        question: "Which attribute provides alternative text for an image?",
+        options: [
+            "title",
+            "alt",
+            "src",
+            "description"
+        ],
+        answer: 1,
+        explanation: "The alt attribute provides alternative text for images."
+    },
+
+
+    // CSS - EASY
+
+    {
+        category: "CSS",
+        difficulty: "Easy",
+        question: "What does CSS stand for?",
+        options: [
+            "Computer Style Sheets",
+            "Creative Style System",
+            "Cascading Style Sheets",
+            "Colorful Style Sheets"
+        ],
+        answer: 2,
+        explanation: "CSS stands for Cascading Style Sheets."
+    },
+
+    {
+        category: "CSS",
+        difficulty: "Easy",
+        question: "Which property changes text color?",
+        options: [
             "background-color",
+            "font-style",
             "color",
             "text-size"
         ],
-        answer: 2
+        answer: 2,
+        explanation: "The color property changes text color."
     },
 
+
+    // CSS - MEDIUM
+
     {
-        question: "Which CSS property controls space outside an element?",
+        category: "CSS",
+        difficulty: "Medium",
+        question: "Which property controls the space inside an element's border?",
         options: [
-            "padding",
             "margin",
-            "border",
+            "padding",
+            "outline",
             "spacing"
         ],
-        answer: 1
+        answer: 1,
+        explanation: "Padding controls the space inside an element's border."
     },
 
     {
-        question: "Which language adds interactivity to web pages?",
+        category: "CSS",
+        difficulty: "Medium",
+        question: "Which selector targets an element with id='box'?",
         options: [
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "SQL"
+            ".box",
+            "#box",
+            "box",
+            "*box"
         ],
-        answer: 2
+        answer: 1,
+        explanation: "The # symbol selects an element by its ID."
     },
 
+
+    // CSS - HARD
+
     {
-        question: "Which keyword declares a block-scoped variable in JavaScript?",
+        category: "CSS",
+        difficulty: "Hard",
+        question: "Which value makes an element a flex container?",
+        options: [
+            "position: flex",
+            "display: flex",
+            "flex: display",
+            "align: flex"
+        ],
+        answer: 1,
+        explanation: "display: flex creates a flex container."
+    },
+
+
+    // JAVASCRIPT - EASY
+
+    {
+        category: "JavaScript",
+        difficulty: "Easy",
+        question: "Which keyword declares a block-scoped variable?",
         options: [
             "var",
             "let",
             "define",
-            "dim"
+            "variable"
         ],
-        answer: 1
+        answer: 1,
+        explanation: "let declares a block-scoped variable."
     },
 
     {
-        question: "Which symbol is used for a single-line JavaScript comment?",
+        category: "JavaScript",
+        difficulty: "Easy",
+        question: "Which symbol is used for single-line comments?",
         options: [
             "<!-- -->",
-            "##",
+            "/* */",
             "//",
-            "**"
+            "#"
         ],
-        answer: 2
+        answer: 2,
+        explanation: "// is used for single-line JavaScript comments."
+    },
+
+
+    // JAVASCRIPT - MEDIUM
+
+    {
+        category: "JavaScript",
+        difficulty: "Medium",
+        question: "Which method adds an element to the end of an array?",
+        options: [
+            "pop()",
+            "push()",
+            "shift()",
+            "remove()"
+        ],
+        answer: 1,
+        explanation: "push() adds an element to the end of an array."
     },
 
     {
-        question: "Which HTML element displays an image?",
+        category: "JavaScript",
+        difficulty: "Medium",
+        question: "Which method converts JSON text into a JavaScript object?",
         options: [
-            "<image>",
-            "<picture>",
-            "<img>",
-            "<src>"
+            "JSON.stringify()",
+            "JSON.parse()",
+            "JSON.convert()",
+            "JSON.object()"
         ],
-        answer: 2
+        answer: 1,
+        explanation: "JSON.parse() converts JSON text into a JavaScript value."
+    },
+
+
+    // JAVASCRIPT - HARD
+
+    {
+        category: "JavaScript",
+        difficulty: "Hard",
+        question: "What does === check in JavaScript?",
+        options: [
+            "Only value",
+            "Only data type",
+            "Value and data type",
+            "Variable name"
+        ],
+        answer: 2,
+        explanation: "=== checks equality without type conversion."
     },
 
     {
-        question: "Which CSS selector targets an element with id='header'?",
+        category: "JavaScript",
+        difficulty: "Hard",
+        question: "Which array method creates a new array by transforming elements?",
         options: [
-            ".header",
-            "#header",
-            "header*",
-            "@header"
+            "forEach()",
+            "map()",
+            "push()",
+            "pop()"
         ],
-        answer: 1
-    },
-
-    {
-        question: "Which method displays a message in the browser console?",
-        options: [
-            "console.log()",
-            "print()",
-            "message()",
-            "display()"
-        ],
-        answer: 0
+        answer: 1,
+        explanation: "map() creates a new array from the returned values."
     }
 
 ];
 
 
-// =====================================
-// 4. QUIZ VARIABLES
-// =====================================
+/* =========================================
+   3. DOM ELEMENTS
+========================================= */
 
-let currentQuestion = 0;
-
-let userAnswers = new Array(questions.length).fill(null);
-
-let timeLeft = 600;
-
-let timerInterval = null;
-
-let quizFinished = false;
+const setupContainer = document.getElementById("setup-container");
+const quizContainer = document.getElementById("quiz-container");
+const resultContainer = document.getElementById("result-container");
 
 
-// =====================================
-// 5. HTML ELEMENTS
-// =====================================
+// Only initialize quiz logic on quiz.html
+if (setupContainer && quizContainer && resultContainer) {
 
-const quizContainer = document.querySelector("#quiz-container");
+    const categorySelect = document.getElementById("category-select");
+    const difficultySelect = document.getElementById("difficulty-select");
+    const shuffleCheckbox = document.getElementById("shuffle-checkbox");
 
-const resultContainer = document.querySelector("#result-container");
+    const startQuizBtn = document.getElementById("start-quiz-btn");
+    const setupError = document.getElementById("setup-error");
 
-const questionText = document.querySelector("#question-text");
+    const questionText = document.getElementById("question-text");
+    const answerList = document.getElementById("answer-list");
 
-const answerList = document.querySelector("#answer-list");
+    const questionCounter = document.getElementById("question-counter");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressFill = document.getElementById("progress-fill");
 
-const questionCount = document.querySelector("#question-count");
+    const previousBtn = document.getElementById("previous-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const submitBtn = document.getElementById("submit-btn");
 
-const answeredCount = document.querySelector("#answered-count");
+    const timerDisplay = document.getElementById("timer");
+    const categoryLabel = document.getElementById("quiz-category-label");
 
-const progressFill = document.querySelector("#progress-fill");
+    const scoreDisplay = document.getElementById("score");
+    const resultMessage = document.getElementById("result-message");
 
-const timerDisplay = document.querySelector("#timer");
+    const correctCount = document.getElementById("correct-count");
+    const incorrectCount = document.getElementById("incorrect-count");
+    const percentageDisplay = document.getElementById("percentage");
 
-const previousBtn = document.querySelector("#previous-btn");
-
-const nextBtn = document.querySelector("#next-btn");
-
-const submitBtn = document.querySelector("#submit-btn");
-
-const retakeBtn = document.querySelector("#retake-btn");
+    const reviewList = document.getElementById("review-list");
+    const retakeBtn = document.getElementById("retake-btn");
 
 
-// =====================================
-// 6. DISPLAY QUESTION
-// =====================================
+    /* =========================================
+       4. QUIZ VARIABLES
+    ========================================= */
 
-function displayQuestion() {
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
 
-    if (!quizContainer || !questionText || !answerList) {
-        return;
-    }
+    let userAnswers = [];
 
-    const question = questions[currentQuestion];
+    let timeLeft = 300;
+    let timerInterval = null;
 
-    questionCount.textContent =
-        `Question ${currentQuestion + 1} of ${questions.length}`;
+    let quizSubmitted = false;
 
-    questionText.textContent = question.question;
 
-    answerList.innerHTML = "";
+    /* =========================================
+       5. SHUFFLE FUNCTION
+    ========================================= */
 
-    question.options.forEach(function (option, index) {
+    function shuffleArray(array) {
 
-        const button = document.createElement("button");
+        const shuffled = [...array];
 
-        button.type = "button";
+        for (let i = shuffled.length - 1; i > 0; i--) {
 
-        button.className = "answer-option";
+            const j = Math.floor(Math.random() * (i + 1));
 
-        if (userAnswers[currentQuestion] === index) {
-            button.classList.add("selected");
+            [shuffled[i], shuffled[j]] =
+            [shuffled[j], shuffled[i]];
+
         }
 
-        const letter = document.createElement("span");
+        return shuffled;
 
-        letter.className = "option-letter";
+    }
 
-        letter.textContent = String.fromCharCode(65 + index);
 
-        const text = document.createElement("span");
+    /* =========================================
+       6. START QUIZ
+    ========================================= */
 
-        text.className = "option-text";
+    function startQuiz() {
 
-        text.textContent = option;
+        const selectedCategory = categorySelect.value;
+        const selectedDifficulty = difficultySelect.value;
 
-        const radio = document.createElement("span");
+        let filteredQuestions = questionBank.filter(question => {
 
-        radio.className = "option-radio";
+            const categoryMatch =
+                selectedCategory === "all" ||
+                question.category === selectedCategory;
 
-        button.appendChild(letter);
+            const difficultyMatch =
+                selectedDifficulty === "all" ||
+                question.difficulty === selectedDifficulty;
 
-        button.appendChild(text);
+            return categoryMatch && difficultyMatch;
 
-        button.appendChild(radio);
-
-        button.addEventListener("click", function () {
-            selectAnswer(index);
         });
 
-        answerList.appendChild(button);
 
-    });
+        // Check if questions are available
 
-    updateProgress();
+        if (filteredQuestions.length === 0) {
 
-    updateNavigation();
+            setupError.textContent =
+                "No questions available for this selection.";
 
-}
-
-
-// =====================================
-// 7. SELECT ANSWER
-// =====================================
-
-function selectAnswer(index) {
-
-    userAnswers[currentQuestion] = index;
-
-    displayQuestion();
-
-}
-
-
-// =====================================
-// 8. UPDATE PROGRESS
-// =====================================
-
-function updateProgress() {
-
-    const answered = userAnswers.filter(function (answer) {
-        return answer !== null;
-    }).length;
-
-    answeredCount.textContent = `${answered} answered`;
-
-    const progress =
-        ((currentQuestion + 1) / questions.length) * 100;
-
-    progressFill.style.width = `${progress}%`;
-
-}
-
-
-// =====================================
-// 9. NAVIGATION
-// =====================================
-
-function updateNavigation() {
-
-    previousBtn.disabled = currentQuestion === 0;
-
-    if (currentQuestion === questions.length - 1) {
-
-        nextBtn.hidden = true;
-
-        submitBtn.hidden = false;
-
-    } else {
-
-        nextBtn.hidden = false;
-
-        submitBtn.hidden = true;
-
-    }
-
-}
-
-
-if (previousBtn) {
-
-    previousBtn.addEventListener("click", function () {
-
-        if (currentQuestion > 0) {
-
-            currentQuestion--;
-
-            displayQuestion();
+            return;
 
         }
 
-    });
 
-}
+        setupError.textContent = "";
 
 
-if (nextBtn) {
+        // Shuffle if selected
 
-    nextBtn.addEventListener("click", function () {
-
-        if (currentQuestion < questions.length - 1) {
-
-            currentQuestion++;
-
-            displayQuestion();
-
+        if (shuffleCheckbox.checked) {
+            filteredQuestions = shuffleArray(filteredQuestions);
         }
 
-    });
 
-}
+        currentQuestions = filteredQuestions;
 
+        currentQuestionIndex = 0;
 
-// =====================================
-// 10. TIMER
-// =====================================
+        userAnswers = new Array(currentQuestions.length).fill(null);
 
-function updateTimer() {
+        timeLeft = 300;
 
-    const minutes = Math.floor(timeLeft / 60);
+        quizSubmitted = false;
 
-    const seconds = timeLeft % 60;
 
-    timerDisplay.textContent =
-        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+        // Show quiz page
 
-    if (timeLeft <= 60) {
-        timerDisplay.classList.add("timer-warning");
-    }
-
-    if (timeLeft <= 0) {
-
-        clearInterval(timerInterval);
-
-        finishQuiz();
-
-        return;
-
-    }
-
-    timeLeft--;
-
-}
-
-
-function startTimer() {
-
-    updateTimer();
-
-    timerInterval = setInterval(updateTimer, 1000);
-
-}
-
-
-// =====================================
-// 11. CALCULATE SCORE
-// =====================================
-
-function calculateScore() {
-
-    let correct = 0;
-
-    questions.forEach(function (question, index) {
-
-        if (userAnswers[index] === question.answer) {
-
-            correct++;
-
-        }
-
-    });
-
-    return correct;
-
-}
-
-
-// =====================================
-// 12. FINISH QUIZ
-// =====================================
-
-function finishQuiz() {
-
-    if (quizFinished || !quizContainer || !resultContainer) {
-        return;
-    }
-
-    quizFinished = true;
-
-    clearInterval(timerInterval);
-
-    const correct = calculateScore();
-
-    const incorrect = questions.length - correct;
-
-    const percentage = Math.round(
-        (correct / questions.length) * 100
-    );
-
-    quizContainer.hidden = true;
-
-    resultContainer.hidden = false;
-
-    document.querySelector("#score").textContent =
-        `${correct}/${questions.length}`;
-
-    document.querySelector("#correct-count").textContent = correct;
-
-    document.querySelector("#incorrect-count").textContent = incorrect;
-
-    document.querySelector("#percentage").textContent =
-        `${percentage}%`;
-
-    const resultMessage = document.querySelector("#result-message");
-
-    if (percentage >= 80) {
-
-        resultMessage.textContent =
-            "Excellent! You have great knowledge.";
-
-    } else if (percentage >= 50) {
-
-        resultMessage.textContent =
-            "Good effort! Keep practicing.";
-
-    } else {
-
-        resultMessage.textContent =
-            "Keep learning. You can improve!";
-
-    }
-
-    showAnswerReview();
-
-}
-
-
-// =====================================
-// 13. ANSWER REVIEW
-// =====================================
-
-function showAnswerReview() {
-
-    const reviewList = document.querySelector("#review-list");
-
-    reviewList.innerHTML = "";
-
-    questions.forEach(function (question, index) {
-
-        const userAnswer = userAnswers[index];
-
-        const isCorrect = userAnswer === question.answer;
-
-        const reviewItem = document.createElement("div");
-
-        reviewItem.className = "review-item";
-
-        const heading = document.createElement("h3");
-
-        heading.textContent =
-            `${index + 1}. ${question.question}`;
-
-        const yourAnswer = document.createElement("p");
-
-        yourAnswer.textContent = userAnswer === null
-            ? "Your answer: Not answered"
-            : `Your answer: ${question.options[userAnswer]}`;
-
-        const correctAnswer = document.createElement("p");
-
-        correctAnswer.textContent =
-            `Correct answer: ${question.options[question.answer]}`;
-
-        const status = document.createElement("span");
-
-        status.className = isCorrect
-            ? "review-status correct"
-            : "review-status incorrect";
-
-        status.textContent = isCorrect
-            ? "Correct"
-            : "Incorrect";
-
-        reviewItem.appendChild(heading);
-
-        reviewItem.appendChild(yourAnswer);
-
-        reviewItem.appendChild(correctAnswer);
-
-        reviewItem.appendChild(status);
-
-        reviewList.appendChild(reviewItem);
-
-    });
-
-}
-
-
-// =====================================
-// 14. SUBMIT QUIZ
-// =====================================
-
-if (submitBtn) {
-
-    submitBtn.addEventListener("click", function () {
-
-        const unanswered = userAnswers.filter(function (answer) {
-            return answer === null;
-        }).length;
-
-        if (unanswered > 0) {
-
-            const confirmSubmit = confirm(
-                `You have ${unanswered} unanswered questions. Submit anyway?`
-            );
-
-            if (!confirmSubmit) {
-                return;
-            }
-
-        }
-
-        finishQuiz();
-
-    });
-
-}
-
-
-// =====================================
-// 15. RETAKE QUIZ
-// =====================================
-
-if (retakeBtn) {
-
-    retakeBtn.addEventListener("click", function () {
-
-        currentQuestion = 0;
-
-        userAnswers = new Array(questions.length).fill(null);
-
-        timeLeft = 600;
-
-        quizFinished = false;
-
+        setupContainer.hidden = true;
         resultContainer.hidden = true;
-
         quizContainer.hidden = false;
 
-        timerDisplay.classList.remove("timer-warning");
 
-        displayQuestion();
+        // Category label
 
-        clearInterval(timerInterval);
+        categoryLabel.textContent =
+            selectedCategory === "all"
+                ? "All Categories"
+                : selectedCategory;
+
+
+        showQuestion();
 
         startTimer();
 
+    }
+
+
+    /* =========================================
+       7. DISPLAY QUESTION
+    ========================================= */
+
+    function showQuestion() {
+
+        const question = currentQuestions[currentQuestionIndex];
+
+        questionText.textContent = question.question;
+
+
+        // Question counter
+
+        questionCounter.textContent =
+            `Question ${currentQuestionIndex + 1} of ${currentQuestions.length}`;
+
+
+        // Progress percentage
+
+        const progress =
+            ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
+
+        progressPercent.textContent = `${Math.round(progress)}%`;
+
+        progressFill.style.width = `${progress}%`;
+
+
+        // Clear old options
+
+        answerList.innerHTML = "";
+
+
+        // Generate answer buttons
+
+        question.options.forEach((option, index) => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "answer-option";
+
+            if (userAnswers[currentQuestionIndex] === index) {
+                button.classList.add("selected");
+            }
+
+
+            const letter = document.createElement("span");
+
+            letter.className = "option-letter";
+
+            letter.textContent =
+                String.fromCharCode(65 + index);
+
+
+            const text = document.createElement("span");
+
+            text.className = "option-text";
+
+            text.textContent = option;
+
+
+            button.appendChild(letter);
+            button.appendChild(text);
+
+
+            button.addEventListener("click", () => {
+                selectAnswer(index);
+            });
+
+
+            answerList.appendChild(button);
+
+        });
+
+
+        // Previous button
+
+        previousBtn.disabled = currentQuestionIndex === 0;
+
+
+        // Next / Submit button
+
+        if (currentQuestionIndex === currentQuestions.length - 1) {
+
+            nextBtn.hidden = true;
+            submitBtn.hidden = false;
+
+        } else {
+
+            nextBtn.hidden = false;
+            submitBtn.hidden = true;
+
+        }
+
+    }
+
+
+    /* =========================================
+       8. SELECT ANSWER
+    ========================================= */
+
+    function selectAnswer(selectedIndex) {
+
+        if (quizSubmitted) return;
+
+        userAnswers[currentQuestionIndex] = selectedIndex;
+
+        showQuestion();
+
+    }
+
+
+    /* =========================================
+       9. PREVIOUS QUESTION
+    ========================================= */
+
+    previousBtn.addEventListener("click", () => {
+
+        if (currentQuestionIndex > 0) {
+
+            currentQuestionIndex--;
+
+            showQuestion();
+
+        }
+
     });
 
-}
+
+    /* =========================================
+       10. NEXT QUESTION
+    ========================================= */
+
+    nextBtn.addEventListener("click", () => {
+
+        if (currentQuestionIndex < currentQuestions.length - 1) {
+
+            currentQuestionIndex++;
+
+            showQuestion();
+
+        }
+
+    });
 
 
-// =====================================
-// 16. START QUIZ
-// =====================================
+    /* =========================================
+       11. TIMER
+    ========================================= */
 
-if (quizContainer && resultContainer) {
+    function startTimer() {
 
-    displayQuestion();
+        clearInterval(timerInterval);
 
-    startTimer();
+        updateTimerDisplay();
+
+        timerInterval = setInterval(() => {
+
+            timeLeft--;
+
+            updateTimerDisplay();
+
+
+            if (timeLeft <= 0) {
+
+                clearInterval(timerInterval);
+
+                finishQuiz(true);
+
+            }
+
+        }, 1000);
+
+    }
+
+
+    function updateTimerDisplay() {
+
+        const minutes = Math.floor(timeLeft / 60);
+
+        const seconds = timeLeft % 60;
+
+        timerDisplay.textContent =
+            `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+    }
+
+
+    /* =========================================
+       12. SUBMIT QUIZ
+    ========================================= */
+
+    submitBtn.addEventListener("click", () => {
+
+        finishQuiz(false);
+
+    });
+
+
+    /* =========================================
+       13. FINISH QUIZ
+    ========================================= */
+
+    function finishQuiz(timeExpired = false) {
+
+        if (quizSubmitted) return;
+
+        quizSubmitted = true;
+
+        clearInterval(timerInterval);
+
+
+        let correct = 0;
+
+        currentQuestions.forEach((question, index) => {
+
+            if (userAnswers[index] === question.answer) {
+                correct++;
+            }
+
+        });
+
+
+        const total = currentQuestions.length;
+
+        const incorrect = total - correct;
+
+        const percentage = Math.round((correct / total) * 100);
+
+
+        // Display results
+
+        quizContainer.hidden = true;
+
+        resultContainer.hidden = false;
+
+
+        scoreDisplay.textContent = `${correct}/${total}`;
+
+        correctCount.textContent = correct;
+
+        incorrectCount.textContent = incorrect;
+
+        percentageDisplay.textContent = `${percentage}%`;
+
+
+        // Result message
+
+        if (percentage >= 80) {
+
+            resultMessage.textContent = "Excellent work! 🎉";
+
+        } else if (percentage >= 50) {
+
+            resultMessage.textContent = "Good effort! Keep practicing. 👍";
+
+        } else {
+
+            resultMessage.textContent = "Keep learning. You can improve! 💪";
+
+        }
+
+
+        if (timeExpired) {
+            resultMessage.textContent += " Time is up!";
+        }
+
+
+        // Display answer review
+
+        showReview();
+
+    }
+
+
+    /* =========================================
+       14. ANSWER REVIEW
+    ========================================= */
+
+    function showReview() {
+
+        reviewList.innerHTML = "";
+
+
+        currentQuestions.forEach((question, index) => {
+
+            const reviewItem = document.createElement("div");
+
+            reviewItem.className = "review-item";
+
+
+            const title = document.createElement("h3");
+
+            title.textContent =
+                `${index + 1}. ${question.question}`;
+
+
+            const meta = document.createElement("div");
+
+            meta.className = "review-meta";
+
+
+            const userAnswer = document.createElement("p");
+
+            const correctAnswer = document.createElement("p");
+
+
+            if (userAnswers[index] === null) {
+
+                userAnswer.textContent = "Your answer: Not answered";
+
+            } else {
+
+                userAnswer.textContent =
+                    `Your answer: ${question.options[userAnswers[index]]}`;
+
+            }
+
+
+            const isCorrect =
+                userAnswers[index] === question.answer;
+
+
+            if (isCorrect) {
+
+                userAnswer.classList.add("review-correct");
+
+            } else {
+
+                userAnswer.classList.add("review-incorrect");
+
+            }
+
+
+            correctAnswer.textContent =
+                `Correct answer: ${question.options[question.answer]}`;
+
+            correctAnswer.classList.add("review-correct");
+
+
+            const explanation = document.createElement("p");
+
+            explanation.className = "review-explanation";
+
+            explanation.textContent =
+                `Explanation: ${question.explanation}`;
+
+
+            meta.appendChild(userAnswer);
+
+            meta.appendChild(correctAnswer);
+
+
+            reviewItem.appendChild(title);
+
+            reviewItem.appendChild(meta);
+
+            reviewItem.appendChild(explanation);
+
+
+            reviewList.appendChild(reviewItem);
+
+        });
+
+    }
+
+
+    /* =========================================
+       15. RETAKE QUIZ
+    ========================================= */
+
+    retakeBtn.addEventListener("click", () => {
+
+        clearInterval(timerInterval);
+
+        resultContainer.hidden = true;
+
+        setupContainer.hidden = false;
+
+        quizContainer.hidden = true;
+
+        setupError.textContent = "";
+
+    });
+
+
+    /* =========================================
+       16. START BUTTON
+    ========================================= */
+
+    startQuizBtn.addEventListener("click", startQuiz);
 
 }

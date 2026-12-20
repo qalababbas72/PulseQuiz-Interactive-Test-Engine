@@ -1,277 +1,288 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PulseQuiz | Interactive Test Engine</title>
+
+    <title>Take a Quiz | PulseQuiz</title>
 
     <link rel="stylesheet" href="css/style.css">
     <script src="js/app.js" defer></script>
 </head>
+
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- Navigation -->
     <header class="site-header">
         <div class="container nav-wrap">
 
-            <a class="brand" href="index.html">
+            <a href="index.html" class="brand">
                 <span class="brand-mark">P</span>
-                <span>Pulse<span class="brand-accent">Quiz</span></span>
+                Pulse<span class="brand-accent">Quiz</span>
             </a>
 
-            <button class="menu-toggle" aria-label="Open navigation">
+            <button class="menu-toggle" aria-label="Toggle navigation">
                 ☰
             </button>
 
-            <nav class="primary-nav" id="primary-nav">
-                <a class="nav-link active" href="index.html">Home</a>
-                <a class="nav-link" href="#categories">Explore Quizzes</a>
-                <a class="nav-link" href="#how-it-works">How It Works</a>
-                <a class="nav-cta" href="quiz.html">Start a Quiz →</a>
+            <nav class="primary-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#categories" class="nav-link">
+                    Categories
+                </a>
+                <a href="index.html#how-it-works" class="nav-link">
+                    How It Works
+                </a>
             </nav>
 
         </div>
     </header>
 
-    <main>
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container hero-grid">
+    <main class="quiz-page">
 
-                <div class="hero-copy">
-                    <span class="eyebrow">LEARN • PRACTICE • IMPROVE</span>
+        <div class="container quiz-wrapper">
 
-                    <h1>
-                        Make every<br>
-                        answer <span class="gradient-text">count.</span>
-                    </h1>
-
-                    <p class="hero-description">
-                        Put your knowledge to the test with quick,
-                        interactive quizzes. Practice at your own pace
-                        and build confidence one question at a time.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a href="quiz.html" class="button button-primary">
-                            Explore Quizzes →
-                        </a>
-
-                        <a href="#how-it-works" class="button button-quiet">
-                            See How It Works
-                        </a>
-                    </div>
-
-                    <div class="hero-proof">
-                        <p>
-                            <strong>Your learning journey starts here</strong><br>
-                            Simple practice. Clear progress.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Illustration -->
-                <div class="hero-art">
-                    <div class="score-card">
-
-                        <div class="score-card-top">
-                            <span class="mini-icon">✓</span>
-                            <span class="tiny-label">YOUR DAILY PRACTICE</span>
-                        </div>
-
-                        <p class="score-title">Knowledge Check</p>
-
-                        <div class="score-ring">
-                            <div>
-                                <strong>85%</strong>
-                                <span>Great effort!</span>
-                            </div>
-                        </div>
-
-                        <div class="score-lines">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <div class="score-footer">
-                            Practice makes progress
-                        </div>
-
-                    </div>
-                </div>
-
+            <div class="quiz-heading">
+                <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+                <h1>Interactive Quiz</h1>
+                <p>Choose your preferences and start learning.</p>
             </div>
-        </section>
 
-        <!-- Statistics Section -->
-        <section class="stats-strip">
-            <div class="container stats-grid">
 
-                <div>
-                    <strong>01</strong>
-                    <span>Choose a topic</span>
+            <!-- Quiz Setup -->
+            <section id="setup-container" class="question-card">
+
+                <h2>Customize Your Quiz</h2>
+
+                <p class="card-description">
+                    Select your subject and difficulty level.
+                </p>
+
+
+                <div class="setup-field">
+
+                    <label for="category-select">
+                        Select Category
+                    </label>
+
+                    <select id="category-select">
+                        <option value="all">All Categories</option>
+                        <option value="HTML">HTML</option>
+                        <option value="CSS">CSS</option>
+                        <option value="JavaScript">JavaScript</option>
+                    </select>
+
                 </div>
 
-                <div>
-                    <strong>02</strong>
-                    <span>Answer questions</span>
+
+                <div class="setup-field">
+
+                    <label for="difficulty-select">
+                        Select Difficulty
+                    </label>
+
+                    <select id="difficulty-select">
+                        <option value="all">All Levels</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+
                 </div>
 
-                <div>
-                    <strong>03</strong>
-                    <span>Review your result</span>
-                </div>
 
-            </div>
-        </section>
+                <label class="shuffle-setting">
+                    <input type="checkbox" id="shuffle-checkbox" checked>
+                    <span>Shuffle Questions</span>
+                </label>
 
-        <!-- Categories Section -->
-        <section class="section" id="categories">
-            <div class="container">
 
-                <div class="section-heading">
+                <button id="start-quiz-btn"
+                        class="button button-primary button-full">
+                    Start Quiz →
+                </button>
+
+                <p id="setup-error" class="setup-error" aria-live="polite"></p>
+
+            </section>
+
+
+            <!-- Quiz Questions -->
+            <section id="quiz-container" hidden>
+
+                <div class="quiz-top">
+
                     <div>
-                        <span class="eyebrow">FIND YOUR NEXT CHALLENGE</span>
-                        <h2>Explore Quiz Topics</h2>
-                        <p>Pick a subject and test your knowledge.</p>
+                        <span class="quiz-badge" id="quiz-category-label">
+                            HTML
+                        </span>
+
+                        <h2>Knowledge Check</h2>
                     </div>
 
-                    <a href="quiz.html" class="text-link">
-                        View All Quizzes →
-                    </a>
-                </div>
-
-                <div class="category-grid">
-
-                    <article class="category-card category-purple">
-                        <div class="category-icon">⌘</div>
-                        <span class="card-kicker">TECHNOLOGY</span>
-                        <h3>Web Development</h3>
-                        <p>
-                            Explore the foundations of the web,
-                            from markup to scripting.
-                        </p>
-                        <div class="card-bottom">
-                            <span>Beginner Friendly</span>
-                            <a href="quiz.html">↗</a>
-                        </div>
-                    </article>
-
-                    <article class="category-card category-blue">
-                        <div class="category-icon">✳</div>
-                        <span class="card-kicker">SCIENCE</span>
-                        <h3>General Science</h3>
-                        <p>
-                            Challenge yourself with questions
-                            about the world around us.
-                        </p>
-                        <div class="card-bottom">
-                            <span>Knowledge Builder</span>
-                            <a href="quiz.html">↗</a>
-                        </div>
-                    </article>
-
-                    <article class="category-card category-orange">
-                        <div class="category-icon">∑</div>
-                        <span class="card-kicker">MATHEMATICS</span>
-                        <h3>Mathematics</h3>
-                        <p>
-                            Sharpen your logic and
-                            problem-solving skills.
-                        </p>
-                        <div class="card-bottom">
-                            <span>Brain Workout</span>
-                            <a href="quiz.html">↗</a>
-                        </div>
-                    </article>
+                    <div class="timer-box">
+                        <span>⏱</span>
+                        <span id="timer">05:00</span>
+                    </div>
 
                 </div>
-            </div>
-        </section>
 
-        <!-- How It Works -->
-        <section class="how-section" id="how-it-works">
-            <div class="container how-grid">
 
-                <div>
-                    <span class="eyebrow">A SIMPLE WAY TO PRACTICE</span>
+                <!-- Progress -->
+                <div class="quiz-progress-info">
 
-                    <h2>
-                        Three Steps.<br>
-                        <span class="gradient-text">One Smarter You.</span>
+                    <span id="question-counter">
+                        Question 1 of 10
+                    </span>
+
+                    <span id="progress-percent">0%</span>
+
+                </div>
+
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+
+                <!-- Question Card -->
+                <div class="question-card">
+
+                    <span class="question-label">QUESTION</span>
+
+                    <h2 id="question-text">
+                        Question will appear here.
                     </h2>
 
-                    <p class="how-intro">
-                        PulseQuiz keeps the experience straightforward,
-                        so you can focus on learning.
-                    </p>
-                </div>
-
-                <div class="steps">
-
-                    <div class="step">
-                        <span class="step-number">01</span>
-                        <div>
-                            <h3>Choose Your Quiz</h3>
-                            <p>Find a topic you want to practice.</p>
-                        </div>
+                    <div id="answer-list" class="answer-list">
                     </div>
 
-                    <div class="step">
-                        <span class="step-number">02</span>
-                        <div>
-                            <h3>Take the Challenge</h3>
-                            <p>Read questions and select your answers.</p>
-                        </div>
-                    </div>
 
-                    <div class="step">
-                        <span class="step-number">03</span>
-                        <div>
-                            <h3>See Your Results</h3>
-                            <p>Review your performance and improve.</p>
-                        </div>
+                    <!-- Controls -->
+                    <div class="quiz-controls">
+
+                        <button id="previous-btn"
+                                class="button button-quiet"
+                                disabled>
+                            ← Previous
+                        </button>
+
+                        <button id="next-btn"
+                                class="button button-primary">
+                            Next →
+                        </button>
+
+                        <button id="submit-btn"
+                                class="button button-primary"
+                                hidden>
+                            Submit Quiz
+                        </button>
+
                     </div>
 
                 </div>
-            </div>
-        </section>
-        <a href="quiz.html" class="btn btn-primary">Start a Quiz</a>
 
-        <!-- Call to Action -->
-        <section class="cta-section">
-            <div class="container cta-box">
+            </section>
 
-                <div>
-                    <span class="eyebrow">READY WHEN YOU ARE</span>
-                    <h2>Your Next Best Score<br>Starts With One Click.</h2>
+
+            <!-- Results -->
+            <section id="result-container" hidden>
+
+                <div class="result-card">
+
+                    <span class="eyebrow">QUIZ COMPLETED</span>
+
+                    <h2>Your Results</h2>
+
+                    <div class="score-circle">
+
+                        <strong id="score">0/0</strong>
+
+                        <span>Your Score</span>
+
+                    </div>
+
+
+                    <h3 id="result-message">
+                        Great effort!
+                    </h3>
+
+
+                    <div class="result-stats">
+
+                        <div class="result-stat">
+                            <strong id="correct-count">0</strong>
+                            <span>Correct</span>
+                        </div>
+
+                        <div class="result-stat">
+                            <strong id="incorrect-count">0</strong>
+                            <span>Incorrect</span>
+                        </div>
+
+                        <div class="result-stat">
+                            <strong id="percentage">0%</strong>
+                            <span>Percentage</span>
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <a href="quiz.html" class="button button-light">
-                    Start Practicing →
-                </a>
 
-            </div>
-        </section>
+                <!-- Answer Review -->
+                <div class="review-section">
+
+                    <h2>Answer Review</h2>
+
+                    <p>Review your answers and learn from mistakes.</p>
+
+                    <div id="review-list"></div>
+
+                </div>
+
+
+                <!-- Result Buttons -->
+                <div class="result-actions">
+
+                    <button id="retake-btn"
+                            class="button button-primary">
+                        Retake Quiz
+                    </button>
+
+                    <a href="index.html"
+                       class="button button-quiet">
+                        Back to Home
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
 
     </main>
 
+
     <!-- Footer -->
     <footer class="site-footer">
+
         <div class="container footer-inner">
 
-            <a class="brand footer-brand" href="index.html">
+            <a href="index.html" class="brand footer-brand">
                 <span class="brand-mark">P</span>
-                <span>Pulse<span class="brand-accent">Quiz</span></span>
+                Pulse<span class="brand-accent">Quiz</span>
             </a>
 
-            <p>Practice with purpose. Learn with confidence.</p>
-
-            <span>© <span id="year"></span> PulseQuiz</span>
+            <p>
+                © <span id="year"></span> PulseQuiz.
+                All rights reserved.
+            </p>
 
         </div>
+
     </footer>
 
 </body>
