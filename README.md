@@ -68,21 +68,6 @@ PulseQuiz/
 │
 └── js/
     └── app.js
-```
-
----
-
-## Installation and Setup
-
-1. Clone the repository:
-
-   git clone YOUR_GITHUB_REPOSITORY_URL
-
-2. Open the project folder in Visual Studio Code.
-
-3. Open index.html using the Live Server extension.
-
-4. Alternatively, open index.html directly in a supported browser.
 
 ---
 
@@ -125,24 +110,6 @@ The project should be tested for:
 
 ---
 
-## Deployment
-
-PulseQuiz can be published using GitHub Pages.
-
-1. Upload the project to a GitHub repository.
-2. Open repository Settings.
-3. Select Pages.
-4. Under Build and deployment, select Deploy from a branch.
-5. Select the main branch and root folder.
-6. Click Save.
-7. Open the published website after deployment completes.
-
-The website URL will have this format:
-
-https://YOUR_USERNAME.github.io/PulseQuiz/
-
----
-
 ## Project Limitations
 
 - Questions are stored in a JavaScript array.
@@ -167,7 +134,7 @@ https://YOUR_USERNAME.github.io/PulseQuiz/
 
 ## Author
 
-Developed as a web development internship project.
+Syed Qalab e Abbas
 
 ## License
 
