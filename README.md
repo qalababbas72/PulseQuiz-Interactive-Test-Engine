@@ -1,87 +1,60 @@
+
 # PulseQuiz – Interactive Test Engine
 
-**PulseQuiz** is a web-based interactive test engine designed to help students practice, test, and improve their knowledge through online quizzes. It provides a simple and user-friendly interface where users can explore quiz topics, answer multiple-choice questions, and review their performance.
+PulseQuiz is an interactive quiz application developed using HTML5,
+CSS3 and Vanilla JavaScript.
 
-The project is being developed using **HTML5, CSS3, and JavaScript**.
-
----
-
-## 📌 Project Information
-
-| Detail | Description |
-|---|---|
-| Project Name | PulseQuiz |
-| Project Type | Interactive Test Engine |
-| Project Category | Frontend Web Development |
-| Frontend | HTML5, CSS3, JavaScript |
-| Code Editor | Visual Studio Code |
-| Version Control | Git and GitHub |
-| Current Phase | Module 1 – Foundation & UI |
+It allows users to practice web development concepts through multiple-choice
+questions, different difficulty levels, instant results and answer explanations.
 
 ---
 
-## 🎯 Project Objectives
+## Features
 
-The main objectives of PulseQuiz are:
+### Quiz Categories
+- HTML
+- CSS
+- JavaScript
 
-- Provide an interactive online quiz platform.
-- Allow users to practice different subjects.
-- Create a simple and responsive user interface.
-- Help students evaluate their knowledge.
-- Display quiz results and performance.
-- Improve the overall learning experience.
+### Difficulty Levels
+- Easy
+- Medium
+- Hard
 
----
+### Quiz Functionality
+- Question shuffling
+- Multiple-choice answers
+- Previous and Next question navigation
+- Five-minute countdown timer
+- Question progress tracking
+- Automatic score calculation
+- Detailed result summary
+- Correct and incorrect answer tracking
+- Answer review with explanations
+- Retake quiz functionality
 
-## ✨ Features
-
-### Current Features – Module 1
-
-- Responsive homepage design.
-- Navigation bar with mobile menu.
-- Attractive hero section.
-- Quiz category cards.
-- How It Works section.
-- Call-to-action section.
-- Quiz interface preview.
-- Multiple-choice option selection (visual selection).
-- Responsive layout for desktop, tablet, and mobile.
-
-### Planned Features – Upcoming Modules
-
-- Multiple-choice question system.
-- Next and Previous question navigation.
-- Countdown timer.
-- Automatic score calculation.
-- Correct and incorrect answer detection.
-- Quiz categories and difficulty levels.
-- Randomized questions.
-- Quiz progress indicator.
-- Results and performance summary.
-- Answer review functionality.
+### Additional Features
+- Responsive homepage
+- Mobile navigation menu
+- Browser-based score history
+- Personal best score tracking
+- Responsive quiz interface
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
-### 1. HTML5
-Used to create the structure of the website, including navigation, homepage, quiz interface, and content sections.
-
-### 2. CSS3
-Used to design the website, including colors, layouts, buttons, cards, animations, and responsive styling.
-
-### 3. JavaScript
-Used for basic website interactions, including mobile navigation and visual quiz option selection. More quiz functionality will be implemented in upcoming modules.
-
-### 4. Visual Studio Code
-Used as the primary code editor.
-
-### 5. Git and GitHub
-Used for version control and project management.
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Visual Studio Code
+- Git
+- GitHub
+- GitHub Pages
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 PulseQuiz/
@@ -93,136 +66,109 @@ PulseQuiz/
 ├── css/
 │   └── style.css
 │
-├── js/
-│   └── app.js
-│
-└── assets/
-    └── images/
+└── js/
+    └── app.js
 ```
 
-### File Description
+---
 
-| File | Purpose |
-|---|---|
-| `index.html` | Main homepage |
-| `quiz.html` | Quiz interface |
-| `README.md` | Project documentation |
-| `css/style.css` | Website styling |
-| `js/app.js` | JavaScript functionality |
-| `assets/images/` | Project images and graphics |
+## Installation and Setup
+
+1. Clone the repository:
+
+   git clone YOUR_GITHUB_REPOSITORY_URL
+
+2. Open the project folder in Visual Studio Code.
+
+3. Open index.html using the Live Server extension.
+
+4. Alternatively, open index.html directly in a supported browser.
 
 ---
 
-## 🚀 Installation and Setup
+## How to Use
 
-Follow these steps to run PulseQuiz locally.
-
-### Step 1: Clone the Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-Replace the URL with your actual GitHub repository URL.
-
-### Step 2: Open Project Folder
-
-```bash
-cd PulseQuiz
-```
-
-### Step 3: Open in Visual Studio Code
-
-```bash
-code .
-```
-
-Alternatively, open Visual Studio Code and select:
-
-**File → Open Folder → PulseQuiz**
-
-### Step 4: Run the Project
-
-Open `index.html` using the Live Server extension in Visual Studio Code.
-
-The website will open in your default browser.
+1. Open the homepage.
+2. Choose a quiz category.
+3. Click Start Quiz.
+4. Select a difficulty level.
+5. Enable or disable question shuffling.
+6. Start answering questions.
+7. Use Previous and Next to navigate.
+8. Submit the quiz or let the timer expire.
+9. View your score and detailed results.
+10. Review correct answers and explanations.
+11. Retake the quiz or change quiz settings.
 
 ---
 
-## 📖 How to Use
+## Testing
 
-1. Open the PulseQuiz homepage.
-2. Explore the available quiz categories.
-3. Click the Start a Quiz or Explore Quizzes button.
-4. Open the quiz interface.
-5. Select an answer option.
+The project should be tested for:
 
-*Note: Full quiz functionality, including question navigation, timer, and score calculation, is planned for upcoming development modules.*
-
----
-
-## 📅 Development Roadmap
-
-| Module | Development Tasks | Status |
-|---|---|---|
-| Module 1 | Foundation and UI Design | In Progress / Completed |
-| Module 2 | Core Logic and Data | Planned |
-| Module 3 | Secondary Features | Planned |
-| Module 4 | Testing and Deployment | Planned |
-
-### Module 1 – Foundation & UI
-- Project setup.
-- HTML structure.
-- Homepage design.
-- Quiz interface design.
-- CSS styling.
-- Responsive layout.
-
-### Module 2 – Core Logic & Data
-- JavaScript question bank.
-- Answer selection.
-- Question navigation.
-- Countdown timer.
-- Score calculation.
-
-### Module 3 – Secondary Features
-- Quiz categories.
-- Difficulty levels.
-- Question shuffling.
-- Progress indicator.
-- Result summary.
-- Answer review.
-
-### Module 4 – Testing & Release
-- Functional testing.
-- Bug fixing.
-- Responsive testing.
-- Code optimization.
-- GitHub deployment.
-- Final documentation.
+- Homepage loading and navigation
+- HTML, CSS and JavaScript category filtering
+- Difficulty filtering
+- Question shuffling
+- Answer selection
+- Previous and Next navigation
+- Progress tracking
+- Countdown timer
+- Automatic submission when time expires
+- Score calculation
+- Unanswered question handling
+- Answer review
+- Retake functionality
+- Browser-based statistics
+- Mobile and tablet responsiveness
+- Browser console errors
 
 ---
 
-## 🔮 Future Improvements
+## Deployment
 
-Possible future improvements include:
+PulseQuiz can be published using GitHub Pages.
 
-- User registration and login.
-- User dashboard.
-- Quiz history.
-- Leaderboard.
-- Database integration.
-- Admin panel for managing questions.
-- Detailed performance analytics.
+1. Upload the project to a GitHub repository.
+2. Open repository Settings.
+3. Select Pages.
+4. Under Build and deployment, select Deploy from a branch.
+5. Select the main branch and root folder.
+6. Click Save.
+7. Open the published website after deployment completes.
 
-These are potential extensions and are not part of the current implementation.
+The website URL will have this format:
 
----
-
-## 📄 License
-
-This project is currently developed for educational and internship purposes.
+https://YOUR_USERNAME.github.io/PulseQuiz/
 
 ---
 
-**PulseQuiz – Practice with Purpose. Learn with Confidence.**
+## Project Limitations
+
+- Questions are stored in a JavaScript array.
+- Quiz results are not stored on a server.
+- Browser statistics are stored locally using localStorage.
+- Clearing browser data may remove saved statistics.
+- User authentication is not included.
+- No backend or database is included.
+
+---
+
+## Future Improvements
+
+- Add more quiz questions.
+- Add user accounts and authentication.
+- Add a backend API.
+- Store results in a database.
+- Add an administrator question-management panel.
+- Add more subjects and quiz categories.
+
+---
+
+## Author
+
+Developed as a web development internship project.
+
+## License
+
+Created for educational and internship purposes.
